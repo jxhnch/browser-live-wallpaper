@@ -62,6 +62,10 @@
   <button id="toggle" type="button" aria-controls="panel" aria-expanded="false" aria-label="Customise" title="Customise"><svg><use href="#icon-gear"/></svg></button>
 
   <div id="pencils" hidden></div>
+  <div id="adder" hidden>
+    <div id="addMenu" hidden></div>
+    <button id="addElement" type="button" aria-controls="addMenu" aria-expanded="false" aria-label="Add element" title="Add element"><svg><use href="#icon-plus"/></svg></button>
+  </div>
 
   <aside id="panel" aria-label="Customise" inert>
     <header>
@@ -109,7 +113,7 @@
           <label class="row"><span>Smooth loop</span><input data-setting="smoothLoop" type="checkbox" role="switch"></label>
         </div>
         <h3>Layout</h3>
-        <p class="note">Drag any element in the preview to move it. The pencil opens its settings.</p>
+        <p class="note">Drag any element in the preview to move it. The pencil opens its settings, the plus adds hidden elements.</p>
         <div class="group">
           <div class="row"><span>Position</span>
             <div class="segmented" role="radiogroup" aria-label="Position">

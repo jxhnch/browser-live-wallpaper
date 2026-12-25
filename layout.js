@@ -5,6 +5,12 @@ const EDGE_GAP = 16;
 const bar = element("bookmarks");
 const movables = [...document.querySelectorAll(".movable")];
 
+const addable = [
+  ["time", "showClock", "Clock"], ["date", "showDate", "Date"], ["weather", "showWeather", "Weather"],
+  ["search", "showSearch", "Search bar"], ["sites", "showSites", "Tiles"],
+  ["shortcuts", "showShortcuts", "Quick access buttons"], ["bookmarks", "showBookmarks", "Bookmarks bar"]
+];
+
 const isEditing = () => document.body.classList.contains("editing");
 
 function applyOffsets() {
@@ -20,6 +26,8 @@ function updatePreview() {
   document.body.classList.toggle("preview", scale < 1);
   element("page").style.transform = scale < 1 ? `translateX(${PREVIEW_MARGIN}px) scale(${scale})` : "";
   element("pencils").hidden = !isEditing();
+  element("adder").hidden = !isEditing();
+  setAddMenu(false);
   placePencils();
   for (const target of movables) target.tabIndex = isEditing() ? 0 : -1;
 }
@@ -81,6 +89,40 @@ function createPencil(target) {
   return pencil;
 }
 
+const isMissing = ([id, key]) => !settings[key] || (id === "weather" && !settings.city);
+
+function addToPage(id, key) {
+  const control = document.querySelector(`[data-setting=${key}]`);
+  setAddMenu(false);
+  control.checked = true;
+  changeSetting(control);
+  if (id === "weather" && !settings.city) {
+    openSettingsFor(id);
+    element("city").focus({ preventScroll: true });
+  } else element(id).focus({ preventScroll: true });
+}
+
+function setAddMenu(open) {
+  const menu = element("addMenu");
+  menu.hidden = !open;
+  element("addElement").setAttribute("aria-expanded", String(open));
+  if (!open) return;
+  const missing = addable.filter(([id]) => !isFirefox || id !== "shortcuts").filter(isMissing);
+  menu.replaceChildren(...missing.map(([id, key, label]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.append(createIcon("plus"), label);
+    button.addEventListener("click", () => addToPage(id, key));
+    return button;
+  }));
+  if (missing.length) menu.firstElementChild.focus({ preventScroll: true });
+  else {
+    const note = document.createElement("p");
+    note.textContent = "Everything is already on the page.";
+    menu.append(note);
+  }
+}
+
 let pencilFrame;
 
 function placePencils() {
@@ -95,6 +137,9 @@ function placePencils() {
     const top = Math.max(rect.top - 18, page.top + 4);
     pencil.style.transform = `translate(${left}px, ${top}px)`;
   });
+  const adder = element("adder");
+  const bottom = Math.min(page.bottom + 12, innerHeight - adder.offsetHeight - 12);
+  adder.style.transform = `translate(${page.left + page.width / 2 - adder.offsetWidth / 2}px, ${bottom}px)`;
   pencilFrame = requestAnimationFrame(placePencils);
 }
 
@@ -131,6 +176,10 @@ function bindMovable(target) {
 function bindLayout() {
   movables.forEach(bindMovable);
   element("pencils").append(...movables.map(createPencil));
+  element("addElement").addEventListener("click", () => setAddMenu(element("addMenu").hidden));
+  document.addEventListener("pointerdown", (event) => {
+    if (!event.target.closest?.("#adder")) setAddMenu(false);
+  });
   addEventListener("resize", updatePreview);
   element("resetLayout").addEventListener("click", () => {
     settings.offsets = {};

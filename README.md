@@ -57,7 +57,7 @@ Browser Live Wallpaper replaces the new tab page with a moving background. Pick 
 
 ### Arrange everything
 
-Open the gear icon and drag the clock, date, weather, search bar, tiles and bookmarks bar in the live preview. The pencil on each element opens its settings.
+Open the gear icon and drag the clock, date, weather, search bar, tiles and bookmarks bar in the live preview. The pencil on each element opens its settings, and the plus below the preview adds hidden elements such as the weather.
 
 <p align="center">
   <img src="docs/screenshots/arrange.webp" alt="Dragging the clock, date, search bar and bookmarks bar to new places" width="900">

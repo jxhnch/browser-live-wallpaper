@@ -379,10 +379,15 @@ function bindPanel() {
   element("toggle").addEventListener("click", () => setPanel(true));
   element("close").addEventListener("click", () => setPanel(false));
   document.addEventListener("pointerdown", (event) => {
-    if (!event.target.closest?.("#panel, #hint, #toggle, dialog, .movable, .pencil")) setPanel(false, false);
+    if (!event.target.closest?.("#panel, #hint, #toggle, dialog, .movable, .pencil, #adder")) setPanel(false, false);
   });
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
+    if (!element("addMenu").hidden) {
+      setAddMenu(false);
+      element("addElement").focus({ preventScroll: true });
+      return;
+    }
     closeFolders(null);
     setPanel(false);
   });
