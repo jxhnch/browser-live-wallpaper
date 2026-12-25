@@ -2,7 +2,7 @@
   <img src="docs/screenshots/icon.png" alt="" width="96">
 </p>
 
-<h1 align="center">Live Wallpaper</h1>
+<h1 align="center">Browser Live Wallpaper</h1>
 
 <p align="center">
   <strong>Your new tab, alive.</strong><br>
@@ -10,18 +10,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/jxhnch/live-wallpaper/releases/latest"><img src="https://img.shields.io/github/v/release/jxhnch/live-wallpaper?style=flat-square&label=release&color=3b9bff" alt="Latest release"></a>
-  <a href="https://github.com/jxhnch/live-wallpaper/releases"><img src="https://img.shields.io/github/downloads/jxhnch/live-wallpaper/total?style=flat-square&label=downloads&color=3b9bff" alt="Total downloads"></a>
+  <a href="https://github.com/jxhnch/browser-live-wallpaper/releases/latest"><img src="https://img.shields.io/github/v/release/jxhnch/browser-live-wallpaper?style=flat-square&label=release&color=3b9bff" alt="Latest release"></a>
+  <a href="https://github.com/jxhnch/browser-live-wallpaper/releases"><img src="https://img.shields.io/github/downloads/jxhnch/browser-live-wallpaper/total?style=flat-square&label=downloads&color=3b9bff" alt="Total downloads"></a>
   <img src="https://img.shields.io/badge/browser-Chrome%20%7C%20Brave-3b9bff?style=flat-square" alt="Browsers: Chrome and Brave">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-source--available-1a2133?style=flat-square" alt="License: source-available"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/jxhnch/live-wallpaper/releases/latest"><b>Download</b></a> ·
+  <a href="https://github.com/jxhnch/browser-live-wallpaper/releases/latest"><b>Download</b></a> ·
   <a href="#features">Features</a> ·
   <a href="#install">Install</a> ·
-  <a href="#privacy">Privacy</a> ·
-  <a href="#known-limitations">Limitations</a>
+  <a href="#privacy">Privacy</a>
 </p>
 
 <p align="center">
@@ -41,7 +40,7 @@
   </tr>
 </table>
 
-Live Wallpaper replaces the new tab page with a moving background. Pick a template or add your own video, then show only what you need. Everything else hides behind one small gear icon. It is free to use and source-available (not open source).
+Browser Live Wallpaper replaces the new tab page with a moving background. Pick a template or add your own video, then show only what you need. Everything else hides behind one small gear icon. It is free to use and source-available (not open source).
 
 ## Features
 
@@ -78,7 +77,7 @@ The wallpaper pauses when you are idle. It can also pause when the browser is in
 
 ## Install
 
-1. Download the ZIP file from the **[Releases page](https://github.com/jxhnch/live-wallpaper/releases/latest)** and unpack it.
+1. Download the ZIP file from the **[Releases page](https://github.com/jxhnch/browser-live-wallpaper/releases/latest)** and unpack it.
 2. Open `chrome://extensions` or `brave://extensions`.
 3. Turn on **Developer mode**.
 4. Click **Load unpacked** and choose the unpacked folder.
@@ -103,13 +102,6 @@ There are no accounts, no analytics and no server of our own. Settings, wallpape
 | **Open-Meteo** | Weather, only when turned on. The chosen place is sent |
 | **Other websites** | Direct links, only after you give permission |
 
-## Known limitations
-
-- YouTube wallpapers are streamed, not saved. YouTube may show ads or its own controls, and there is no smooth loop
-- An extension cannot show Brave's own statistics, Brave News or pinned tiles
-- Chrome and Brave do not share wallpapers or settings
-- It changes the new tab only, not websites or the desktop
-
 The template videos are not part of this repository. They come from [Mixkit](https://mixkit.co) and are subject to its licence.
 
 ## Development
@@ -118,4 +110,4 @@ Plain HTML, CSS and JavaScript without a build step. Load the folder as an unpac
 
 ## License
 
-[Live Wallpaper Source-Available License](LICENSE): free to use, including commercial use inside your own organization. Redistribution and independent forks are not allowed. Contributions are welcome through issues and pull requests.
+[Browser Live Wallpaper Source-Available License](LICENSE): free to use, including commercial use inside your own organization. Redistribution and independent forks are not allowed. Contributions are welcome through issues and pull requests.
