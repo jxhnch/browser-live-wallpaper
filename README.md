@@ -80,8 +80,8 @@ The wallpaper pauses when you are idle. It can also pause when the browser is in
 | Browser | File | How it opens |
 |---|---|---|
 | **Chrome, Brave, Edge** | `...-chromium.zip` | In every new tab |
-| **Firefox** | `...-firefox.zip` | In every new tab |
-| **Zen** | `...-firefox.zip` | With the toolbar icon. For every new tab, set `zen.urlbar.replace-newtab` to `false` in `about:config` |
+| **Firefox** | `...-firefox.xpi` | In every new tab |
+| **Zen** | `...-firefox.xpi` | With the toolbar icon. For every new tab, set `zen.urlbar.replace-newtab` to `false` in `about:config` |
 | **Opera** | `...-opera.zip` | In every new tab. The extension switches from Opera's start page to the wallpaper, so the start page may flash briefly |
 
 ### Chrome, Brave, Edge and Opera
@@ -99,11 +99,11 @@ To update, replace the files in the same folder and click the reload arrow on th
 
 ### Firefox and Zen
 
-1. Download and unpack the Firefox ZIP file.
-2. Open `about:debugging#/runtime/this-firefox` and click **Load Temporary Add-on**.
-3. Choose the file `manifest.json` in the unpacked folder.
+1. Open the **[Releases page](https://github.com/jxhnch/browser-live-wallpaper/releases/latest)** in Firefox or Zen and click the `.xpi` file.
+2. Allow the installation and click **Add**.
+3. Open a new tab and choose to keep the change if the browser asks.
 
-Firefox removes temporary add-ons when it closes. A permanent installation needs a version signed by Mozilla.
+The file is signed by Mozilla, so the add-on stays installed. It needs version 142 or newer. To update, install the newer `.xpi` file the same way.
 
 > [!NOTE]
 > **Grey bar at the bottom of the new tab?** It comes from the browser. Right-click it and choose the option to hide it.
