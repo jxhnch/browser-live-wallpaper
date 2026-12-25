@@ -27,7 +27,7 @@ const targets = {
   }),
   opera: () => {
     const { chrome_url_overrides: removed, ...rest } = base;
-    return { ...rest, description: "Live wallpapers with clock, weather, search and bookmarks." };
+    return { ...rest, permissions: [...base.permissions, "tabs"], description: "Live wallpapers with clock, weather, search and bookmarks." };
   }
 };
 

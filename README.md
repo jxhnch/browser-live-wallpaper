@@ -82,7 +82,7 @@ The wallpaper pauses when you are idle. It can also pause when the browser is in
 | **Chrome, Brave** | `...-chromium.zip` | In every new tab |
 | **Firefox** | `...-firefox.zip` | In every new tab |
 | **Zen** | `...-firefox.zip` | With the toolbar icon. For every new tab, set `zen.urlbar.replace-newtab` to `false` in `about:config` |
-| **Opera** | `...-opera.zip` | With the toolbar icon, because Opera does not let extensions replace its start page |
+| **Opera** | `...-opera.zip` | In every new tab. The extension switches from Opera's start page to the wallpaper, so the start page may flash briefly |
 
 ### Chrome, Brave and Opera
 
@@ -90,7 +90,7 @@ The wallpaper pauses when you are idle. It can also pause when the browser is in
 2. Open `chrome://extensions`, `brave://extensions` or `opera://extensions`.
 3. Turn on **Developer mode**.
 4. Click **Load unpacked** and choose the unpacked folder.
-5. Open a new tab, or click the toolbar icon in Opera.
+5. Open a new tab.
 
 To update, replace the files in the same folder and click the reload arrow on the extension card.
 
