@@ -183,6 +183,23 @@ button {
   }
 }
 
+.firefox .chromium-only {
+  display: none;
+}
+
+.firefox #bookmarks {
+  --bar: #f9f9fb;
+  --menu: #f9f9fb;
+}
+
+@media (prefers-color-scheme: dark) {
+  .firefox #bookmarks {
+    --bar: #2b2a33;
+    --menu: #2b2a33;
+  }
+}
+
+.firefox #bookmarks[data-style="gray"],
 .chrome #bookmarks[data-style="gray"],
 #bookmarks[data-style="gray"] {
   --bar: #39393b;
@@ -191,6 +208,7 @@ button {
   --hover: rgba(255, 255, 255, 0.12);
 }
 
+.firefox #bookmarks[data-style="clear"],
 .chrome #bookmarks[data-style="clear"],
 #bookmarks[data-style="clear"] {
   --bar: transparent;
@@ -200,6 +218,7 @@ button {
   --hover: rgba(255, 255, 255, 0.18);
 }
 
+.firefox #bookmarks[data-style="custom"],
 .chrome #bookmarks[data-style="custom"],
 #bookmarks[data-style="custom"] {
   --bar: var(--custom);

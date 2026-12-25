@@ -191,7 +191,7 @@
               <option value="own">My tiles</option>
             </select>
           </label>
-          <label class="row"><span>Quick access buttons</span><input data-setting="showShortcuts" type="checkbox" role="switch"></label>
+          <label class="row chromium-only"><span>Quick access buttons</span><input data-setting="showShortcuts" type="checkbox" role="switch"></label>
         </div>
         <h3 data-for="bookmarks">Bookmarks bar</h3>
         <div class="group">
@@ -226,8 +226,8 @@
           <label class="row"><span>Pause when the browser is in the background</span><input data-setting="pauseBackground" type="checkbox" role="switch"></label>
           <label id="batteryRow" class="row" hidden><span>Pause on battery</span><input data-setting="pauseBattery" type="checkbox" role="switch"></label>
         </div>
-        <h3>Open</h3>
-        <div class="group">
+        <h3 class="chromium-only">Open</h3>
+        <div class="group chromium-only">
           <button class="row" type="button" data-url="chrome://bookmarks"><span>Manage bookmarks</span><svg><use href="#icon-chevron"/></svg></button>
           <button class="row" type="button" data-url="chrome://history"><span>History</span><svg><use href="#icon-chevron"/></svg></button>
           <button class="row" type="button" data-url="chrome://downloads"><span>Downloads</span><svg><use href="#icon-chevron"/></svg></button>
@@ -235,7 +235,7 @@
         </div>
         <h3>Help</h3>
         <div class="group">
-          <button id="showHint" class="row" type="button"><span>Hide the grey bar at the bottom</span><svg><use href="#icon-chevron"/></svg></button>
+          <button id="showHint" class="row chromium-only" type="button"><span>Hide the grey bar at the bottom</span><svg><use href="#icon-chevron"/></svg></button>
           <button id="reset" class="row danger" type="button"><span>Reset appearance</span></button>
         </div>
         <p id="version"></p>

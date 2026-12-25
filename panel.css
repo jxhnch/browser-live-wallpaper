@@ -654,3 +654,8 @@ dialog [role="status"]:empty {
     box-shadow: 0 0 0 2px transparent;
   }
 }
+
+.row input[type="color"]::-moz-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}

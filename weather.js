@@ -48,6 +48,19 @@ async function refreshWeather() {
   target.replaceChildren(createIcon(icon === "sun" && !weather.day ? "moon" : icon), text);
 }
 
+async function toggleWeather() {
+  if (isFirefox && settings.showWeather) {
+    const allowed = await chrome.permissions.request({ data_collection: ["locationInfo"] }).catch(() => false);
+    if (!allowed) {
+      settings.showWeather = false;
+      saveSettings();
+      syncControls();
+      updateRows();
+    }
+  }
+  await refreshWeather();
+}
+
 function showCityMessage(text) {
   const row = document.createElement("p");
   row.className = "row";

@@ -1,5 +1,8 @@
+const opensOwnPage = /OPR\/|Firefox\//.test(navigator.userAgent);
+const openPage = () => chrome.tabs.create(opensOwnPage ? { url: chrome.runtime.getURL("newtab.html") } : {});
+
 chrome.runtime.onInstalled.addListener(({ reason }) => {
-  if (reason === "install") chrome.tabs.create({});
+  if (reason === "install") openPage();
 });
 
-chrome.action.onClicked.addListener(() => chrome.tabs.create({}));
+chrome.action.onClicked.addListener(openPage);

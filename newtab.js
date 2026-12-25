@@ -1,4 +1,5 @@
 const element = (id) => document.getElementById(id);
+const isFirefox = location.protocol === "moz-extension:";
 const canvas = element("canvas");
 const image = element("image");
 const youtube = element("youtube");
@@ -212,8 +213,8 @@ async function playYoutube(id) {
     removeRuleIds: [1],
     addRules: [{
       id: 1,
-      condition: { initiatorDomains: [chrome.runtime.id], requestDomains: ["www.youtube-nocookie.com"], resourceTypes: ["sub_frame"] },
-      action: { type: "modifyHeaders", requestHeaders: [{ header: "referer", operation: "set", value: `https://${chrome.runtime.id}.chromiumapp.org/` }] }
+      condition: { initiatorDomains: [location.host], requestDomains: ["www.youtube-nocookie.com"], resourceTypes: ["sub_frame"] },
+      action: { type: "modifyHeaders", requestHeaders: [{ header: "referer", operation: "set", value: `https://${location.host}.chromiumapp.org/` }] }
     }]
   });
   const options = new URLSearchParams({
@@ -315,7 +316,36 @@ function createIcon(name) {
   return icon;
 }
 
-const faviconUrl = (url) => chrome.runtime.getURL(`/_favicon/?pageUrl=${encodeURIComponent(url)}&size=32`);
+const knownIcons = new Map();
+
+const hostOf = (url) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+};
+
+function letterIcon(host) {
+  const letter = /[\p{L}\p{N}]/u.exec(host)?.[0].toUpperCase() ?? "?";
+  const hue = [...host].reduce((sum, character) => (sum * 31 + character.codePointAt(0)) % 360, 7);
+  const text = `<text x="16" y="22" font-family="system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#fff">${letter}</text>`;
+  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="hsl(${hue}, 50%, 42%)"/>${text}</svg>`)}`;
+}
+
+function faviconUrl(url) {
+  if (!isFirefox) return chrome.runtime.getURL(`/_favicon/?pageUrl=${encodeURIComponent(url)}&size=32`);
+  const host = hostOf(url);
+  return knownIcons.get(host) ?? letterIcon(host);
+}
+
+async function loadIcons() {
+  for (const { url, favicon } of await chrome.topSites.get({ includeFavicon: true })) {
+    if (favicon) knownIcons.set(hostOf(url), favicon);
+  }
+}
+
+const isBookmark = ({ type }) => type !== "separator";
 
 function createBookmark(node) {
   if (node.url) {
@@ -341,16 +371,16 @@ function createBookmark(node) {
   const name = document.createElement("span");
   name.textContent = node.title;
   title.append(createIcon("folder"), name);
-  content.append(...node.children.map(createBookmark));
+  content.append(...node.children.filter(isBookmark).map(createBookmark));
   folder.append(title, content);
   return folder;
 }
 
 async function renderBookmarks() {
   const [root] = await chrome.bookmarks.getTree();
-  const [bar, ...others] = root.children;
-  const folders = others.filter((folder) => folder.children.length);
-  element("bookmarks").replaceChildren(...[...bar.children, ...folders].map(createBookmark));
+  const bar = root.children.find(({ id }) => id === "toolbar_____") ?? root.children[0];
+  const folders = root.children.filter((folder) => folder !== bar && folder.children.length);
+  element("bookmarks").replaceChildren(...[...bar.children, ...folders].filter(isBookmark).map(createBookmark));
 }
 
 function placeFolder(event) {
@@ -473,11 +503,13 @@ function bindPage() {
 }
 
 async function start() {
-  document.body.classList.toggle("chrome", !navigator.brave);
+  document.body.classList.toggle("chrome", !navigator.brave && !isFirefox);
+  document.body.classList.toggle("firefox", isFirefox);
   applySettings();
   setInterval(updateClock, 1000);
   bindPage();
   bindPanel();
+  if (isFirefox) await loadIcons();
   renderTiles();
   refreshWeather();
   setInterval(refreshWeather, 60000);

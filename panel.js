@@ -228,8 +228,10 @@ async function addYoutube(id) {
 
 async function addDirect(url) {
   const origins = [`${url.origin}/*`];
-  const known = await chrome.permissions.contains({ origins });
-  if (!known && !(await chrome.permissions.request({ origins }))) throw new Error("The video cannot be loaded without permission.");
+  const checking = chrome.permissions.contains({ origins });
+  const granted = await chrome.permissions.request({ origins });
+  const known = await checking;
+  if (!granted) throw new Error("The video cannot be loaded without permission.");
   try {
     const blob = await fetchBlob(url, (progress) => {
       element("linkSubmit").textContent = `Loading ${progress}%`;
@@ -298,7 +300,7 @@ async function addFiles(files) {
 
 const settingEffects = {
   tileSource: () => renderTiles(),
-  showWeather: () => refreshWeather(),
+  showWeather: () => toggleWeather(),
   weatherUnit: () => refreshWeather(),
   pauseIdle: () => noteActivity(),
   pauseBackground: () => updatePaused(),
@@ -454,7 +456,7 @@ function bindPanel() {
   });
   element("hintDone").addEventListener("click", () => setHint(false));
   element("version").textContent = `Version ${chrome.runtime.getManifest().version}`;
-  if (!localStorage.getItem("hintSeen")) setHint(true);
+  if (!isFirefox && !localStorage.getItem("hintSeen")) setHint(true);
   renderCategories();
 }
 

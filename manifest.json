@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Browser Live Wallpaper",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "description": "Live wallpapers for your new tab.",
   "permissions": [
     "search",
