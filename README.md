@@ -6,13 +6,13 @@
 
 <p align="center">
   <strong>Your new tab, alive.</strong><br>
-  Moving wallpapers for Chrome, Brave, Firefox, Zen and Opera, with a clock, weather, search and bookmarks that you place where you want them.
+  Moving wallpapers for Chrome, Brave, Edge, Firefox, Zen and Opera, with a clock, weather, search and bookmarks that you place where you want them.
 </p>
 
 <p align="center">
   <a href="https://github.com/jxhnch/browser-live-wallpaper/releases/latest"><img src="https://img.shields.io/github/v/release/jxhnch/browser-live-wallpaper?style=flat-square&label=release&color=3b9bff" alt="Latest release"></a>
   <a href="https://github.com/jxhnch/browser-live-wallpaper/releases"><img src="https://img.shields.io/github/downloads/jxhnch/browser-live-wallpaper/total?style=flat-square&label=downloads&color=3b9bff" alt="Total downloads"></a>
-  <img src="https://img.shields.io/badge/browser-Chrome%20%7C%20Brave%20%7C%20Firefox%20%7C%20Zen%20%7C%20Opera-3b9bff?style=flat-square" alt="Browsers: Chrome, Brave, Firefox, Zen and Opera">
+  <img src="https://img.shields.io/badge/browser-Chrome%20%7C%20Brave%20%7C%20Edge%20%7C%20Firefox%20%7C%20Zen%20%7C%20Opera-3b9bff?style=flat-square" alt="Browsers: Chrome, Brave, Edge, Firefox, Zen and Opera">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-source--available-1a2133?style=flat-square" alt="License: source-available"></a>
 </p>
 
@@ -79,15 +79,15 @@ The wallpaper pauses when you are idle. It can also pause when the browser is in
 
 | Browser | File | How it opens |
 |---|---|---|
-| **Chrome, Brave** | `...-chromium.zip` | In every new tab |
+| **Chrome, Brave, Edge** | `...-chromium.zip` | In every new tab |
 | **Firefox** | `...-firefox.zip` | In every new tab |
 | **Zen** | `...-firefox.zip` | With the toolbar icon. For every new tab, set `zen.urlbar.replace-newtab` to `false` in `about:config` |
 | **Opera** | `...-opera.zip` | In every new tab. The extension switches from Opera's start page to the wallpaper, so the start page may flash briefly |
 
-### Chrome, Brave and Opera
+### Chrome, Brave, Edge and Opera
 
 1. Download the ZIP file for your browser from the **[Releases page](https://github.com/jxhnch/browser-live-wallpaper/releases/latest)** and unpack it.
-2. Open `chrome://extensions`, `brave://extensions` or `opera://extensions`.
+2. Open `chrome://extensions`, `brave://extensions`, `edge://extensions` or `opera://extensions`.
 3. Turn on **Developer mode**.
 4. Click **Load unpacked** and choose the unpacked folder.
 5. Open a new tab.
@@ -123,7 +123,7 @@ The template videos are not part of this repository. They come from [Mixkit](htt
 
 ## Development
 
-Plain HTML, CSS and JavaScript without dependencies. For Chrome and Brave, load the folder as an unpacked extension and reload it after changes. `node scripts/build.mjs` creates the packages for all browsers in `dist`.
+Plain HTML, CSS and JavaScript without dependencies. For Chrome, Brave and Edge, load the folder as an unpacked extension and reload it after changes. `node scripts/build.mjs` creates the packages for all browsers in `dist`.
 
 ## License
 
