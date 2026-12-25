@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Live Wallpaper",
+  "version": "1.10.0",
+  "description": "Live wallpapers for your new tab.",
+  "permissions": [
+    "search",
+    "unlimitedStorage",
+    "topSites",
+    "favicon",
+    "bookmarks",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://assets.mixkit.co/*",
+    "https://www.youtube-nocookie.com/*",
+    "https://www.youtube.com/oembed*"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "action": {
+    "default_title": "Live Wallpaper"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "optional_host_permissions": [
+    "https://*/*"
+  ]
+}

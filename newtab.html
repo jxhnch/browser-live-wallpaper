@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Tab</title>
+  <link rel="stylesheet" href="newtab.css">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <svg hidden>
+    <symbol id="icon-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="icon-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="icon-cloud" viewBox="0 0 24 24"><path d="M7 17a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6-1A4.5 4.5 0 0 1 17 17z"/></symbol>
+    <symbol id="icon-rain" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6-1A4.5 4.5 0 0 1 17 14z"/><path d="M8 18l-1 3M12.5 18l-1 3M17 18l-1 3"/></symbol>
+    <symbol id="icon-snow" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6-1A4.5 4.5 0 0 1 17 14z"/><path d="M8 18.5h.01M12 21h.01M16 18.5h.01"/></symbol>
+    <symbol id="icon-storm" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6-1A4.5 4.5 0 0 1 17 14z"/><path d="M13 13l-3 4.5h4L11 22"/></symbol>
+    <symbol id="icon-fog" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6-1A4.5 4.5 0 0 1 17 14z"/><path d="M5 18h14M7 21.5h10"/></symbol>
+    <symbol id="icon-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4a2 2 0 0 1 3 0l.5.5a2 2 0 0 1 0 3L8.500 19z"/></symbol>
+  </svg>
+
+  <div id="page">
+    <div id="stage">
+      <canvas id="canvas"></canvas>
+      <video id="videoA" muted playsinline preload="auto" hidden></video>
+      <video id="videoB" muted playsinline preload="auto" hidden></video>
+      <img id="image" alt="" hidden>
+      <iframe id="youtube" title="YouTube" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" hidden></iframe>
+    </div>
+    <div id="dim"></div>
+
+    <nav id="bookmarks" class="movable" aria-label="Bookmarks"></nav>
+
+    <main>
+      <div id="clock">
+        <div id="time" class="movable"></div>
+        <div id="date" class="movable"></div>
+        <div id="weather" class="movable" hidden></div>
+      </div>
+      <form id="search" class="movable" role="search">
+        <input id="query" type="search" placeholder="Search the web" aria-label="Search the web" autocomplete="off">
+      </form>
+      <ul id="sites" class="movable"></ul>
+    </main>
+
+    <nav id="shortcuts" class="movable" aria-label="Quick access">
+      <button type="button" data-url="chrome://history">History</button>
+      <button type="button" data-url="chrome://downloads">Downloads</button>
+      <button type="button" data-url="chrome://settings">Settings</button>
+    </nav>
+    <div id="guide" hidden></div>
+  </div>
+
+  <button id="toggle" type="button" aria-controls="panel" aria-expanded="false" aria-label="Customise" title="Customise"><svg><use href="#icon-gear"/></svg></button>
+
+  <div id="pencils" hidden></div>
+
+  <aside id="panel" aria-label="Customise" inert>
+    <header>
+      <h2>Customise</h2>
+      <button id="close" type="button" aria-label="Close"><svg><use href="#icon-close"/></svg></button>
+    </header>
+    <div class="segmented tabs" role="radiogroup" aria-label="Section">
+      <label><input type="radio" name="tab" value="wallpaper" checked><span>Wallpapers</span></label>
+      <label><input type="radio" name="tab" value="design"><span>Appearance</span></label>
+      <label><input type="radio" name="tab" value="more"><span>More</span></label>
+    </div>
+    <p id="message" role="status"></p>
+
+    <div id="content">
+      <section data-tab="wallpaper">
+        <h3>Change wallpaper</h3>
+        <div class="group">
+          <label class="row"><span>Change</span>
+            <select data-setting="rotation">
+              <option value="off">Never</option>
+              <option value="tab">Every new tab</option>
+              <option value="time">By time of day</option>
+            </select>
+          </label>
+          <label class="row" data-needs="rotation=time"><span>Morning, from 06:00</span><select data-setting="slotMorning" data-wallpapers></select></label>
+          <label class="row" data-needs="rotation=time"><span>Day, from 11:00</span><select data-setting="slotDay" data-wallpapers></select></label>
+          <label class="row" data-needs="rotation=time"><span>Evening, from 17:00</span><select data-setting="slotEvening" data-wallpapers></select></label>
+          <label class="row" data-needs="rotation=time"><span>Night, from 21:00</span><select data-setting="slotNight" data-wallpapers></select></label>
+        </div>
+        <h3>Yours</h3>
+        <ul id="own" class="cards"></ul>
+        <h3>Templates</h3>
+        <div id="categories" class="chips"></div>
+        <ul id="gallery" class="cards"></ul>
+      </section>
+
+      <section data-tab="design" hidden>
+        <h3 id="backgroundTitle"></h3>
+        <div class="group">
+          <label class="row" data-kind="still"><span>Dim</span><input data-setting="dim" type="range" min="0" max="80" step="5"><output data-unit="%"></output></label>
+          <label class="row" data-kind="video"><span>Dim</span><input data-setting="videoDim" type="range" min="0" max="80" step="5"><output data-unit="%"></output></label>
+          <label class="row" data-kind="still"><span>Blur</span><input data-setting="blur" type="range" min="0" max="20" step="1"><output data-unit="px"></output></label>
+          <label class="row" data-kind="video"><span>Blur</span><input data-setting="videoBlur" type="range" min="0" max="20" step="1"><output data-unit="px"></output></label>
+          <label class="row"><span>Speed</span><input data-setting="speed" type="range" min="25" max="200" step="5"><output data-unit="%"></output></label>
+          <label class="row"><span>Smooth loop</span><input data-setting="smoothLoop" type="checkbox" role="switch"></label>
+        </div>
+        <h3>Layout</h3>
+        <p class="note">Drag any element in the preview to move it. The pencil opens its settings.</p>
+        <div class="group">
+          <div class="row"><span>Position</span>
+            <div class="segmented" role="radiogroup" aria-label="Position">
+              <label><input type="radio" name="position" data-setting="position" value="top"><span>Top</span></label>
+              <label><input type="radio" name="position" data-setting="position" value="center"><span>Centre</span></label>
+              <label><input type="radio" name="position" data-setting="position" value="bottom"><span>Bottom</span></label>
+            </div>
+          </div>
+          <label class="row"><span>Font</span>
+            <select data-setting="font">
+              <option value="system">Default</option>
+              <option value="rounded">Rounded</option>
+              <option value="serif">Serif</option>
+              <option value="mono">Monospace</option>
+            </select>
+          </label>
+          <button id="resetLayout" class="row" type="button"><span>Reset layout</span></button>
+        </div>
+        <h3 data-for="time">Clock</h3>
+        <div class="group">
+          <label class="row"><span>Show clock</span><input data-setting="showClock" type="checkbox" role="switch"></label>
+          <label class="row" data-needs="showClock"><span>Size</span><input data-setting="clockSize" type="range" min="40" max="220" step="5"><output data-unit="px"></output></label>
+          <label class="row" data-needs="showClock"><span>Weight</span>
+            <select data-setting="clockWeight">
+              <option value="100">Thin</option>
+              <option value="200">Light</option>
+              <option value="400">Regular</option>
+              <option value="700">Bold</option>
+            </select>
+          </label>
+          <label class="row" data-needs="showClock"><span>Colour</span><input data-setting="clockColor" type="color"></label>
+          <label class="row" data-needs="showClock"><span>Seconds</span><input data-setting="seconds" type="checkbox" role="switch"></label>
+          <label class="row" data-needs="showClock"><span>12-hour format</span><input data-setting="hour12" type="checkbox" role="switch"></label>
+        </div>
+        <h3 data-for="date">Date</h3>
+        <div class="group">
+          <label class="row"><span>Show date</span><input data-setting="showDate" type="checkbox" role="switch"></label>
+          <label class="row" data-needs="showDate"><span>Format</span>
+            <select data-setting="dateFormat">
+              <option value="long">Friday 25 December</option>
+              <option value="full">With year</option>
+              <option value="short">Fri 25 Dec</option>
+              <option value="numeric">25/12/2026</option>
+            </select>
+          </label>
+          <label class="row" data-needs="showDate"><span>Size</span><input data-setting="dateSize" type="range" min="12" max="48" step="1"><output data-unit="px"></output></label>
+          <label class="row" data-needs="showDate"><span>Colour</span><input data-setting="dateColor" type="color"></label>
+        </div>
+        <h3 data-for="weather">Weather</h3>
+        <div class="group">
+          <label class="row"><span>Show weather</span><input data-setting="showWeather" type="checkbox" role="switch"></label>
+          <label class="row" data-needs="showWeather"><span>Location</span><input id="city" type="text" placeholder="Search for a place" autocomplete="off"></label>
+          <div id="cityResults" data-needs="showWeather"></div>
+          <div class="row" data-needs="showWeather"><span>Unit</span>
+            <div class="segmented" role="radiogroup" aria-label="Unit">
+              <label><input type="radio" name="weatherUnit" data-setting="weatherUnit" value="celsius"><span>°C</span></label>
+              <label><input type="radio" name="weatherUnit" data-setting="weatherUnit" value="fahrenheit"><span>°F</span></label>
+            </div>
+          </div>
+          <a class="row credit" data-needs="showWeather" href="https://open-meteo.com/" target="_blank" rel="noreferrer">Weather data by Open-Meteo.com</a>
+        </div>
+        <h3 data-for="search">Search bar</h3>
+        <div class="group">
+          <label class="row"><span>Show search bar</span><input data-setting="showSearch" type="checkbox" role="switch"></label>
+          <label class="row" data-needs="showSearch"><span>Width</span><input data-setting="searchWidth" type="range" min="260" max="900" step="20"><output data-unit="px"></output></label>
+          <label class="row" data-needs="showSearch"><span>Roundness</span><input data-setting="searchRadius" type="range" min="0" max="30" step="1"><output data-unit="px"></output></label>
+          <label class="row" data-needs="showSearch"><span>Opacity</span><input data-setting="searchOpacity" type="range" min="0" max="100" step="5"><output data-unit="%"></output></label>
+          <label class="row" data-needs="showSearch"><span>Colour</span><input data-setting="searchColor" type="color"></label>
+        </div>
+      </section>
+
+      <section data-tab="more" hidden>
+        <h3 data-for="sites shortcuts">On the page</h3>
+        <div class="group">
+          <label class="row"><span>Tiles</span><input data-setting="showSites" type="checkbox" role="switch"></label>
+          <label class="row" data-needs="showSites"><span>Content</span>
+            <select data-setting="tileSource">
+              <option value="top">Most visited</option>
+              <option value="own">My tiles</option>
+            </select>
+          </label>
+          <label class="row"><span>Quick access buttons</span><input data-setting="showShortcuts" type="checkbox" role="switch"></label>
+        </div>
+        <h3 data-for="bookmarks">Bookmarks bar</h3>
+        <div class="group">
+          <label class="row"><span>Show bar</span><input data-setting="showBookmarks" type="checkbox" role="switch"></label>
+          <label class="row" data-needs="showBookmarks"><span>Background</span>
+            <select data-setting="barStyle">
+              <option value="clear">Transparent</option>
+              <option value="browser">Match browser</option>
+              <option value="gray">Grey</option>
+              <option value="custom">Custom colour</option>
+            </select>
+          </label>
+          <label class="row" data-needs="showBookmarks"><span>Custom colour</span><input data-setting="barColor" type="color"></label>
+          <label class="row" data-needs="showBookmarks"><span>Text colour</span>
+            <select data-setting="barText">
+              <option value="auto">Automatic</option>
+              <option value="#ffffff">White</option>
+              <option value="#1f1f1f">Black</option>
+            </select>
+          </label>
+        </div>
+        <h3>Save power</h3>
+        <div class="group">
+          <label class="row"><span>Pause when idle</span>
+            <select data-setting="pauseIdle">
+              <option value="0">Never</option>
+              <option value="1">After 1 minute</option>
+              <option value="5">After 5 minutes</option>
+              <option value="15">After 15 minutes</option>
+            </select>
+          </label>
+          <label class="row"><span>Pause when the browser is in the background</span><input data-setting="pauseBackground" type="checkbox" role="switch"></label>
+          <label id="batteryRow" class="row" hidden><span>Pause on battery</span><input data-setting="pauseBattery" type="checkbox" role="switch"></label>
+        </div>
+        <h3>Open</h3>
+        <div class="group">
+          <button class="row" type="button" data-url="chrome://bookmarks"><span>Manage bookmarks</span><svg><use href="#icon-chevron"/></svg></button>
+          <button class="row" type="button" data-url="chrome://history"><span>History</span><svg><use href="#icon-chevron"/></svg></button>
+          <button class="row" type="button" data-url="chrome://downloads"><span>Downloads</span><svg><use href="#icon-chevron"/></svg></button>
+          <button class="row" type="button" data-url="chrome://settings"><span>Browser settings</span><svg><use href="#icon-chevron"/></svg></button>
+        </div>
+        <h3>Help</h3>
+        <div class="group">
+          <button id="showHint" class="row" type="button"><span>Hide the grey bar at the bottom</span><svg><use href="#icon-chevron"/></svg></button>
+          <button id="reset" class="row danger" type="button"><span>Reset appearance</span></button>
+        </div>
+        <p id="version"></p>
+      </section>
+    </div>
+  </aside>
+
+  <div id="hint" role="dialog" aria-labelledby="hintTitle" hidden>
+    <strong id="hintTitle">Hide the grey bar</strong>
+    <p>Do you see a grey “Live Wallpaper” bar at the very bottom? <b>Right-click</b> it and choose the option to hide it.</p>
+    <button id="hintDone" type="button">Got it</button>
+  </div>
+
+  <dialog id="addDialog" aria-labelledby="addTitle">
+    <h2 id="addTitle">Add wallpaper</h2>
+    <button id="pickFile" class="wide" type="button">Choose a file from your computer</button>
+    <input id="file" type="file" accept="video/mp4,video/webm,image/*" multiple hidden>
+    <p class="divider">or</p>
+    <form id="linkForm">
+      <label>YouTube link or direct link to a video<input id="link" type="url" placeholder="https://" required></label>
+      <p id="linkMessage" role="status"></p>
+      <div class="actions">
+        <button type="button" data-close>Cancel</button>
+        <button id="linkSubmit" class="primary" type="submit">Add</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="tileDialog" aria-labelledby="tileTitle">
+    <h2 id="tileTitle">Tile</h2>
+    <form id="tileForm">
+      <label>Address<input id="tileUrl" type="text" placeholder="example.com" required></label>
+      <label>Name<input id="tileName" type="text" placeholder="Optional"></label>
+      <p id="tileMessage" role="status"></p>
+      <div class="actions">
+        <button id="tileDelete" class="danger" type="button">Delete</button>
+        <button type="button" data-close>Cancel</button>
+        <button class="primary" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="scenes.js"></script>
+  <script src="catalog.js"></script>
+  <script src="newtab.js"></script>
+  <script src="tiles.js"></script>
+  <script src="weather.js"></script>
+  <script src="layout.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>
