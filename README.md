@@ -1,50 +1,121 @@
-# Live Wallpaper
+<p align="center">
+  <img src="docs/screenshots/icon.png" alt="" width="96">
+</p>
 
-Live wallpapers for your new tab in Chrome and Brave.
+<h1 align="center">Live Wallpaper</h1>
 
-![New tab](screenshots/start.png)
+<p align="center">
+  <strong>Your new tab, alive.</strong><br>
+  Moving wallpapers for Chrome and Brave, with a clock, weather, search and bookmarks that you place where you want them.
+</p>
+
+<p align="center">
+  <a href="https://github.com/jxhnch/live-wallpaper/releases/latest"><img src="https://img.shields.io/github/v/release/jxhnch/live-wallpaper?style=flat-square&label=release&color=3b9bff" alt="Latest release"></a>
+  <a href="https://github.com/jxhnch/live-wallpaper/releases"><img src="https://img.shields.io/github/downloads/jxhnch/live-wallpaper/total?style=flat-square&label=downloads&color=3b9bff" alt="Total downloads"></a>
+  <img src="https://img.shields.io/badge/browser-Chrome%20%7C%20Brave-3b9bff?style=flat-square" alt="Browsers: Chrome and Brave">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-source--available-1a2133?style=flat-square" alt="License: source-available"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/jxhnch/live-wallpaper/releases/latest"><b>Download</b></a> ·
+  <a href="#features">Features</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#privacy">Privacy</a> ·
+  <a href="#known-limitations">Limitations</a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/live.webp" alt="New tab with the moving wallpapers Aurora, Waves and Starflight" width="900">
+</p>
+
+<table>
+  <tr>
+    <td width="33%"><a href="docs/screenshots/weather.png"><img src="docs/screenshots/weather.png" alt="New tab with weather and tiles"></a></td>
+    <td width="33%"><a href="docs/screenshots/appearance.png"><img src="docs/screenshots/appearance.png" alt="Appearance settings next to the live preview"></a></td>
+    <td width="33%"><a href="docs/screenshots/add.png"><img src="docs/screenshots/add.png" alt="Dialog for adding a wallpaper"></a></td>
+  </tr>
+  <tr>
+    <td align="center">Weather and tiles</td>
+    <td align="center">Settings with preview</td>
+    <td align="center">Add your own</td>
+  </tr>
+</table>
+
+Live Wallpaper replaces the new tab page with a moving background. Pick a template or add your own video, then show only what you need. Everything else hides behind one small gear icon. It is free to use and source-available (not open source).
 
 ## Features
 
-- 4K video templates, three built-in animations, and your own videos, GIFs and images
-- YouTube links and direct links to videos
-- Smooth loops, adjustable speed, dim and blur
-- Change the wallpaper with every new tab or by time of day
-- Clock, date, weather, search bar, tiles and bookmarks bar, all optional and customisable
-- Drag every element to where you want it
-- Pauses when idle, and optionally in the background or on battery
+### Wallpapers
 
-![Customise](screenshots/customise.png)
+| | |
+|---|---|
+| **Templates** | 24 videos in 4K, sorted into mountains, space, aurora, water, nature and city |
+| **Animations** | Aurora, Starflight and Waves are built in and need no download |
+| **Your own files** | Videos, GIFs and images, also by drag & drop |
+| **Links** | Paste a YouTube link or a direct link to a video |
+| **Rotation** | A new wallpaper with every tab, or one each for morning, day, evening and night |
+| **Look** | Smooth loops, speed, dim and blur |
+
+### Arrange everything
+
+Open the gear icon and drag the clock, date, weather, search bar, tiles and bookmarks bar in the live preview. The pencil on each element opens its settings.
+
+<p align="center">
+  <img src="docs/screenshots/arrange.webp" alt="Dragging the clock, date, search bar and bookmarks bar to new places" width="900">
+</p>
+
+### On the page
+
+- **Clock and date** with size, colour, weight, seconds and 12-hour format
+- **Weather** for a place you choose, in °C or °F
+- **Search bar** that uses the default search engine of your browser
+- **Tiles** with your most visited pages or your own links
+- **Bookmarks bar** with folders, transparent or in any colour
+
+### Save power
+
+The wallpaper pauses when you are idle. It can also pause when the browser is in the background and, where the browser reports it, when the computer runs on battery.
 
 ## Install
 
-1. Download the ZIP file from the [latest release](../../releases/latest) and unpack it.
+1. Download the ZIP file from the **[Releases page](https://github.com/jxhnch/live-wallpaper/releases/latest)** and unpack it.
 2. Open `chrome://extensions` or `brave://extensions`.
 3. Turn on **Developer mode**.
 4. Click **Load unpacked** and choose the unpacked folder.
 5. Open a new tab.
 
-To update, replace the files in the same folder and click the reload arrow on the extension card. Do not remove the extension, otherwise your wallpapers and settings are deleted.
+To update, replace the files in the same folder and click the reload arrow on the extension card.
+
+> [!IMPORTANT]
+> **Do not remove the extension to update it.** Removing it deletes your wallpapers and settings.
+
+> [!NOTE]
+> **Grey bar at the bottom of the new tab?** It comes from the browser. Right-click it and choose the option to hide it.
 
 ## Privacy
 
-There are no accounts, no analytics and no server of our own. Settings, wallpapers, tiles and bookmarks stay in your browser. The extension only connects to:
+There are no accounts, no analytics and no server of our own. Settings, wallpapers, tiles and bookmarks stay in your browser. The extension only connects to these services:
 
 | Service | When |
-| --- | --- |
-| Mixkit | Previews and downloads of the video templates |
-| YouTube | Adding or playing a YouTube wallpaper |
-| Open-Meteo | Weather, only when turned on. The chosen location is sent |
-| Other websites | Only for direct links, after you give permission |
+|---|---|
+| **Mixkit** | Previews and downloads of the video templates |
+| **YouTube** | Adding or playing a YouTube wallpaper |
+| **Open-Meteo** | Weather, only when turned on. The chosen place is sent |
+| **Other websites** | Direct links, only after you give permission |
 
-Searches go to the default search engine of your browser.
+## Known limitations
 
-## Good to know
+- YouTube wallpapers are streamed, not saved. YouTube may show ads or its own controls, and there is no smooth loop
+- An extension cannot show Brave's own statistics, Brave News or pinned tiles
+- Chrome and Brave do not share wallpapers or settings
+- It changes the new tab only, not websites or the desktop
 
-- YouTube wallpapers are streamed, not saved. YouTube may show ads or its own controls.
-- The template videos are not part of this repository. They come from Mixkit and are subject to its licence.
-- The browser may show a grey bar at the bottom of the new tab. Right-click it to hide it.
+The template videos are not part of this repository. They come from [Mixkit](https://mixkit.co) and are subject to its licence.
 
 ## Development
 
 Plain HTML, CSS and JavaScript without a build step. Load the folder as an unpacked extension and reload it after changes.
+
+## License
+
+[Live Wallpaper Source-Available License](LICENSE): free to use, including commercial use inside your own organization. Redistribution and independent forks are not allowed. Contributions are welcome through issues and pull requests.
